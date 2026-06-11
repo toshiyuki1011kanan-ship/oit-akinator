@@ -1,0 +1,78 @@
+
+<!DOCTYPE html><html lang="ja"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OIT 学科アキネイター</title>
+<style>
+body{font-family:Arial;margin:0;padding:20px;background:#73C7E8}
+.box{max-width:720px;background:white;margin:auto;padding:25px;border-radius:20px}
+.btn{width:100%;padding:14px;margin:8px 0;border:none;border-radius:10px;font-size:18px}
+.y{background:#1697C5;color:#fff} .m{background:#888;color:#fff} .n{background:#555;color:#fff}
+.barbg{height:14px;background:#ddd;border-radius:20px}
+.bar{height:14px;background:#1697C5;border-radius:20px}
+@media (max-width:768px){
+body{padding:12px;background:#73C7E8}
+.box{max-width:100%;padding:18px;border-radius:14px}
+h1{font-size:1.6rem}
+h2{font-size:1.3rem;line-height:1.4}
+.btn{padding:16px;font-size:16px;min-height:56px}
+}
+*{box-sizing:border-box}
+</style></head>
+<body><div class='box' id='app'></div>
+<script>
+const questions=[{"text": "初めて行く場所では街並みを見てしまう", "group": "construction"}, {"text": "カフェでは内装も見てしまう", "group": "construction"}, {"text": "地図を見るのが好き", "group": "construction"}, {"text": "景色の写真を撮ることがある", "group": "construction"}, {"text": "部屋の模様替えをしたくなる", "group": "construction"}, {"text": "建物を見るとデザインも気になる", "group": "construction"}, {"text": "歩いていて雰囲気の良い場所を覚える", "group": "construction"}, {"text": "人の流れを気にすることがある", "group": "construction"}, {"text": "街歩きが好き", "group": "construction"}, {"text": "景色の良い場所が好き", "group": "construction"}, {"text": "初めて行く場所では街並みを見てしまう", "group": "construction"}, {"text": "カフェでは内装も見てしまう", "group": "construction"}, {"text": "地図を見るのが好き", "group": "construction"}, {"text": "景色の写真を撮ることがある", "group": "construction"}, {"text": "部屋の模様替えをしたくなる", "group": "construction"}, {"text": "建物を見るとデザインも気になる", "group": "construction"}, {"text": "歩いていて雰囲気の良い場所を覚える", "group": "construction"}, {"text": "人の流れを気にすることがある", "group": "construction"}, {"text": "街歩きが好き", "group": "construction"}, {"text": "景色の良い場所が好き", "group": "construction"}, {"text": "初めて行く場所では街並みを見てしまう", "group": "construction"}, {"text": "カフェでは内装も見てしまう", "group": "construction"}, {"text": "地図を見るのが好き", "group": "construction"}, {"text": "景色の写真を撮ることがある", "group": "construction"}, {"text": "部屋の模様替えをしたくなる", "group": "construction"}, {"text": "建物を見るとデザインも気になる", "group": "construction"}, {"text": "歩いていて雰囲気の良い場所を覚える", "group": "construction"}, {"text": "人の流れを気にすることがある", "group": "construction"}, {"text": "街歩きが好き", "group": "construction"}, {"text": "景色の良い場所が好き", "group": "construction"}, {"text": "分解動画を見るのが好き", "group": "machine"}, {"text": "乗り物が好き", "group": "machine"}, {"text": "手を動かして作ることが好き", "group": "machine"}, {"text": "動くものが気になる", "group": "machine"}, {"text": "家電を見ると機能が気になる", "group": "machine"}, {"text": "どうやって動いているか考えることがある", "group": "machine"}, {"text": "機械を見ると触ってみたくなる", "group": "machine"}, {"text": "ものづくり動画を見てしまう", "group": "machine"}, {"text": "新技術にワクワクする", "group": "machine"}, {"text": "仕組みを知りたくなる", "group": "machine"}, {"text": "分解動画を見るのが好き", "group": "machine"}, {"text": "乗り物が好き", "group": "machine"}, {"text": "手を動かして作ることが好き", "group": "machine"}, {"text": "動くものが気になる", "group": "machine"}, {"text": "家電を見ると機能が気になる", "group": "machine"}, {"text": "どうやって動いているか考えることがある", "group": "machine"}, {"text": "機械を見ると触ってみたくなる", "group": "machine"}, {"text": "ものづくり動画を見てしまう", "group": "machine"}, {"text": "新技術にワクワクする", "group": "machine"}, {"text": "仕組みを知りたくなる", "group": "machine"}, {"text": "分解動画を見るのが好き", "group": "machine"}, {"text": "乗り物が好き", "group": "machine"}, {"text": "手を動かして作ることが好き", "group": "machine"}, {"text": "動くものが気になる", "group": "machine"}, {"text": "家電を見ると機能が気になる", "group": "machine"}, {"text": "どうやって動いているか考えることがある", "group": "machine"}, {"text": "機械を見ると触ってみたくなる", "group": "machine"}, {"text": "ものづくり動画を見てしまう", "group": "machine"}, {"text": "新技術にワクワクする", "group": "machine"}, {"text": "仕組みを知りたくなる", "group": "machine"}, {"text": "『なんで？』と思うことが多い", "group": "science"}, {"text": "実験動画を見るのが好き", "group": "science"}, {"text": "生き物が好き", "group": "science"}, {"text": "環境問題が気になる", "group": "science"}, {"text": "成分表示を見てしまう", "group": "science"}, {"text": "医療ニュースが気になる", "group": "science"}, {"text": "理科の実験が好き", "group": "science"}, {"text": "自然現象が気になる", "group": "science"}, {"text": "観察することが好き", "group": "science"}, {"text": "理由を考えるのが好き", "group": "science"}, {"text": "『なんで？』と思うことが多い", "group": "science"}, {"text": "実験動画を見るのが好き", "group": "science"}, {"text": "生き物が好き", "group": "science"}, {"text": "環境問題が気になる", "group": "science"}, {"text": "成分表示を見てしまう", "group": "science"}, {"text": "医療ニュースが気になる", "group": "science"}, {"text": "理科の実験が好き", "group": "science"}, {"text": "自然現象が気になる", "group": "science"}, {"text": "観察することが好き", "group": "science"}, {"text": "理由を考えるのが好き", "group": "science"}, {"text": "『なんで？』と思うことが多い", "group": "science"}, {"text": "実験動画を見るのが好き", "group": "science"}, {"text": "生き物が好き", "group": "science"}, {"text": "環境問題が気になる", "group": "science"}, {"text": "成分表示を見てしまう", "group": "science"}, {"text": "医療ニュースが気になる", "group": "science"}, {"text": "理科の実験が好き", "group": "science"}, {"text": "自然現象が気になる", "group": "science"}, {"text": "観察することが好き", "group": "science"}, {"text": "理由を考えるのが好き", "group": "science"}, {"text": "新しいアプリを試したくなる", "group": "information"}, {"text": "ゲームの仕組みが気になる", "group": "information"}, {"text": "SNSの流行理由が気になる", "group": "information"}, {"text": "効率の良いやり方を考える", "group": "information"}, {"text": "動画編集に興味がある", "group": "information"}, {"text": "最新技術が気になる", "group": "information"}, {"text": "データを見るのが好き", "group": "information"}, {"text": "便利な機能を探してしまう", "group": "information"}, {"text": "スマホ設定を触るのが好き", "group": "information"}, {"text": "AIのニュースを見る", "group": "information"}, {"text": "新しいアプリを試したくなる", "group": "information"}, {"text": "ゲームの仕組みが気になる", "group": "information"}, {"text": "SNSの流行理由が気になる", "group": "information"}, {"text": "効率の良いやり方を考える", "group": "information"}, {"text": "動画編集に興味がある", "group": "information"}, {"text": "最新技術が気になる", "group": "information"}, {"text": "データを見るのが好き", "group": "information"}, {"text": "便利な機能を探してしまう", "group": "information"}, {"text": "スマホ設定を触るのが好き", "group": "information"}, {"text": "AIのニュースを見る", "group": "information"}, {"text": "新しいアプリを試したくなる", "group": "information"}, {"text": "ゲームの仕組みが気になる", "group": "information"}, {"text": "SNSの流行理由が気になる", "group": "information"}, {"text": "効率の良いやり方を考える", "group": "information"}, {"text": "動画編集に興味がある", "group": "information"}, {"text": "最新技術が気になる", "group": "information"}, {"text": "データを見るのが好き", "group": "information"}, {"text": "便利な機能を探してしまう", "group": "information"}, {"text": "スマホ設定を触るのが好き", "group": "information"}, {"text": "AIのニュースを見る", "group": "information"}, {"text": "商品名が気になる", "group": "ip"}, {"text": "アイデアを考えるのが好き", "group": "ip"}, {"text": "流行を追う方だ", "group": "ip"}, {"text": "CMを見てしまう", "group": "ip"}, {"text": "ブランドが気になる", "group": "ip"}, {"text": "企画を考えるのが好き", "group": "ip"}, {"text": "キャッチコピーが気になる", "group": "ip"}, {"text": "新商品をチェックする", "group": "ip"}, {"text": "人に提案するのが好き", "group": "ip"}, {"text": "話題を見つけるのが好き", "group": "ip"}, {"text": "商品名が気になる", "group": "ip"}, {"text": "アイデアを考えるのが好き", "group": "ip"}, {"text": "流行を追う方だ", "group": "ip"}, {"text": "CMを見てしまう", "group": "ip"}, {"text": "ブランドが気になる", "group": "ip"}, {"text": "企画を考えるのが好き", "group": "ip"}, {"text": "キャッチコピーが気になる", "group": "ip"}, {"text": "新商品をチェックする", "group": "ip"}, {"text": "人に提案するのが好き", "group": "ip"}, {"text": "話題を見つけるのが好き", "group": "ip"}, {"text": "商品名が気になる", "group": "ip"}, {"text": "アイデアを考えるのが好き", "group": "ip"}, {"text": "流行を追う方だ", "group": "ip"}, {"text": "CMを見てしまう", "group": "ip"}, {"text": "ブランドが気になる", "group": "ip"}, {"text": "企画を考えるのが好き", "group": "ip"}, {"text": "キャッチコピーが気になる", "group": "ip"}, {"text": "新商品をチェックする", "group": "ip"}, {"text": "人に提案するのが好き", "group": "ip"}, {"text": "話題を見つけるのが好き", "group": "ip"}];
+let current=0,maxQ=20,currentQ;
+let used=[];
+let score={construction:0,machine:0,science:0,information:0,ip:0};
+let dept={
+"都市デザイン工学科":0,"建築学科":0,"空間デザイン学科":0,
+"機械工学科":0,"電気電子システム工学科":0,"電子情報システム工学科":0,"ロボット工学科":0,"システムデザイン工学科":0,
+"応用化学科":0,"環境工学科":0,"生命工学科":0,
+"データサイエンス学科":0,"実世界情報学科":0,"情報知能学科":0,"情報システム学科":0,"情報メディア学科":0,
+"知的財産学科":0
+};
+const boost={"システムデザイン工学科":1.08,"実世界情報学科":1.1,"環境工学科":1.08,"電気電子システム工学科":1.08};
+const map={"construction": ["都市デザイン工学科", "建築学科", "空間デザイン学科"], "machine": ["機械工学科", "電気電子システム工学科", "電子情報システム工学科", "ロボット工学科", "システムデザイン工学科"], "science": ["応用化学科", "環境工学科", "生命工学科"], "information": ["データサイエンス学科", "実世界情報学科", "情報知能学科", "情報システム学科", "情報メディア学科"], "ip": ["知的財産学科"]};
+
+function start(){nextQ()}
+
+function nextQ(){
+ let pool=questions.filter(x=>!used.includes(x.text));
+ currentQ=pool[Math.floor(Math.random()*pool.length)];
+ used.push(currentQ.text);
+ app.innerHTML=`<h1>🔮 OIT 学科アキネイター</h1>
+ <div style='font-size:clamp(60px,18vw,90px);text-align:center'>🧞</div>
+ <p>診断中 ${current+1}/20</p>
+ <div class='barbg'><div class='bar' style='width:${current*5}%'></div></div>
+ <h2>${currentQ.text}</h2>
+ <button class='btn y' onclick='answer(1)'>○ 当てはまる</button>
+ <button class='btn m' onclick='answer(0.5)'>△ どちらとも言えない</button>
+ <button class='btn n' onclick='answer(0)'>× 当てはまらない</button>`;
+}
+
+function answer(v){
+ score[currentQ.group]+=v;
+ current++;
+ if(current>=maxQ){result();return;}
+ nextQ();
+}
+
+function result(){
+ for(let g in score){
+   map[g].forEach((d,i)=>dept[d]+=score[g]*(5-i));
+ }
+ for(let d in boost) dept[d]*=boost[d];
+ let r=Object.entries(dept).sort((a,b)=>b[1]-a[1]);
+ app.innerHTML=`<h1>🎉診断結果</h1>
+ <div style='font-size:clamp(60px,18vw,90px);text-align:center'>🧞</div>
+ <h2>🥇${r[0][0]}</h2>
+ <h3>🥈${r[1][0]}</h3>
+ <h3>🥉${r[2][0]}</h3>
+ <p>この画面を学生スタッフへ見せてください！</p>
+ <button class='btn y' onclick='location.reload()'>もう一度診断</button>`
+}
+app.innerHTML=`<h1>🔮 OIT 学科アキネイター</h1>
+<div style='font-size:clamp(60px,18vw,90px);text-align:center'>🧞</div>
+<p>あなたに合う学びを探してみよう！</p>
+<button class='btn y' onclick='start()'>スタート</button>`;
+</script></body></html>
